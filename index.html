@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP TV Player</title>
+    <script>
+        window.onload = function() {
+            var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+            var isIOS = /iPad|iPhone|iPod/.test(userAgent) && !window.MSStream;
+            
+            // Yeni nesil iPad'lerin kendini Mac gibi göstermesini engelleyen güvenlik kontrolü
+            var isIPadOS = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+
+            // 1. Cihaz iOS (iPhone) veya iPad ise App Store'a yönlendir
+            if (isIOS || isIPadOS) {
+                window.location.replace("https://apps.apple.com/app/viptv-player/id6762080981");
+            } 
+            // 2. Cihaz Android (Telefon veya Tablet) ise Play Store'a yönlendir
+            else if (/android/i.test(userAgent)) {
+                window.location.replace("https://play.google.com/store/apps/details?id=com.viptvplayer.vip_tv_player");
+            } 
+            // 3. Cihaz Windows (Bilgisayar) ise Microsoft Store'a yönlendir
+            else if (/Windows NT|Windows/i.test(userAgent)) {
+                window.location.replace("https://apps.microsoft.com/detail/9PM1T8T4QBVB?hl=tr-tr&gl=TR&ocid=pdpshare"); 
+            } 
+            // 4. Varsayılan yönlendirme (Örn: Gerçek Mac bilgisayarlar, Linux vs.)
+            else {
+                window.location.replace("https://play.google.com/store/apps/details?id=com.viptvplayer.vip_tv_player"); 
+            }
+        };
+    </script>
+</head>
+<body style="background-color: #121212; color: white; text-align: center; font-family: Arial, sans-serif; padding-top: 20%;">
+    <h2>Redirecting to the store...</h2>
+    <p>Please wait.</p>
+</body>
+</html>
